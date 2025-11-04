@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  frontapp:
+    build:
+      context: .
+      dockerfile: ./Front/.devcontainer/Dockerfile
+    container_name: stratorapter_dev
+    volumes:
+      - ./../../StratoRapter:/workspace:cached
+      - node_modules:/workspace/node_modules
+      - pnpm_store:/workspace/.pnpm-store
+      - cargo_target:/workspace/src-tauri/target
+    ports:
+      - 6080:6080
+    command: sleep infinity
+    networks:
+      - stratorapter_dev_network
+    dns:
+      - 172.20.0.53 #dnsmasqを使用する
+volumes:
+  node_modules:
+  pnpm_store:
+  cargo_target:

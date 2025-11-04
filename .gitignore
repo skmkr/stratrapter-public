@@ -1,0 +1,6 @@
+mapdata/*
+.pnpm-store/
+geoSources/
+mapmvt/*
+Devlogs/*
+mappolymvt/*

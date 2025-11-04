@@ -1,0 +1,37 @@
+default:
+    @just -l
+
+run:
+    python manage.py runserver 0.0.0.0:8000
+
+shell:
+    python manage.py shell
+
+makemigrations:
+    python manage.py makemigrations
+    python manage.py migrate_schemas
+    
+createsu:
+    python manage.py createsuperuser
+
+tenantsu USERNAME='tenant_admin' EMAIL='admin@{{schema}}.localhost' SCHEMA='tenant1':
+    python manage.py create_tenant_superuser --schema={{SCHEMA}} --username={{USERNAME}} --email={{EMAIL}}
+
+createtenant SCHEMA='tenantX' NAME='Tenant X' DOMAIN='tenantX.localhost':
+    python manage.py create_tenant --schema={{SCHEMA}} --name="{{NAME}}" --domain-domain={{DOMAIN}} --on_trial=False --paid_until=2099-12-31
+
+deletetenant:
+    @python manage.py delete_tenant
+
+test:
+    python manage.py test
+
+check:
+    python manage.py check
+
+# direnvの設定をbashrcに追加する
+setup-direnv:
+    @grep -Fxq 'eval "$(direnv hook bash)"' ~/.bashrc && echo "ℹ️  direnv hook is already present in .bashrc." || (echo 'eval "$(direnv hook bash)"' >> ~/.bashrc && echo -e "✅ direnv hook appended to .bashrc.\n Please run 'source ~/.bashrc' or restart your shell.")
+
+createOpenApi:
+    @python manage.py spectacular --file openapi.yaml

@@ -1,0 +1,23 @@
+
+# Use bash for more powerful scripting
+set shell := ["bash", "-cu"]
+
+# Just variable: plain-text key
+SECRET_KEY := 'your-secret-key-32bytesexactly!!'
+
+default:
+    @just -l
+
+encrypt-config:
+  openssl enc -aes-256-cbc \
+    -K $(echo -n "{{SECRET_KEY}}" | od -An -vtx1 | tr -d ' \n') \
+    -iv 00000000000000000000000000000000 \
+    -in src-tauri/config/config.dev.json \
+    -out src-tauri/config/config.enc
+
+decrypt-config:
+  openssl enc -d -aes-256-cbc \
+    -K $(echo -n "{{SECRET_KEY}}" | od -An -vtx1 | tr -d ' \n') \
+    -iv 00000000000000000000000000000000 \
+    -in src-tauri/config/config.enc \
+    -out src-tauri/config/config.dec.json

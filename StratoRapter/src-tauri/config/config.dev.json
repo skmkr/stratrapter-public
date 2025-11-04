@@ -1,0 +1,6 @@
+{
+    "api_domain": "http://dev.api",
+    "log_level": "trace",
+    "tenant_id": "dev",
+    "version": "dev"
+  }

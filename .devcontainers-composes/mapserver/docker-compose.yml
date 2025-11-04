@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  mapserver:
+    image: nginx:latest
+    container_name: stratorapter_mapserver
+    volumes: #いずれもマージするbase-compose.ymlが開始位置になることに注意
+      - ./mapserver/nginx.conf:/etc/nginx/conf.d/default.conf 
+      - ./../mapdata:/var/www/maps/bg
+      - ./../mapmvt:/var/www/maps/mvt
+      - ./../mappolymvt:/var/www/maps/mappolymvt
+    ports:
+      - "8080:80"
+    networks:
+      - stratorapter_dev_network

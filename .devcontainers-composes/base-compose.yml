@@ -1,0 +1,7 @@
+networks:
+  stratorapter_dev_network:
+    external: true
+    driver: "bridge"
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

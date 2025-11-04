@@ -1,0 +1,14 @@
+// scripts/tsconfig.json
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    // ブラウザ向け “bundler” ではなく Node 解決に
+    "moduleResolution": "node",
+    // Node.js の組み込み型を有効化
+    "types": ["node", "openapi3-ts"],
+    // スクリプトでは any を許容しても OK にする
+    "noImplicitAny": false
+  },
+  // このフォルダ配下の .ts をチェック
+  "include": ["./**/*.ts"]
+}

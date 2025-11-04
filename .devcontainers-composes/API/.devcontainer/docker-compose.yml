@@ -1,0 +1,34 @@
+version: '3.8'
+services:
+  api:
+    build:
+      context: .
+      dockerfile: API/.devcontainer/Dockerfile
+    container_name: stratorapter_api_dev
+    volumes:
+      - ./../../StratoRapter-API:/workspace/:cached
+    command: sleep infinity
+    depends_on:
+      - database
+    networks:
+      - stratorapter_dev_network
+    ports:
+      - 8000:8000
+    dns:
+      - 172.20.0.53 #dnsmasqを使用する
+  database:
+    image: pgrouting/pgrouting:17-3.5-3.6
+    container_name: stratorapter_db_dev
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: stratorapter
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - stratorapter_dev_network
+
+volumes:
+  pgdata:

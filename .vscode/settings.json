@@ -1,0 +1,24 @@
+{
+
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    "editor.formatOnSave": false,
+    "eslint.validate": ["javascript", "typescript", "svelte"],
+    "editor.defaultFormatter": null,
+    "files.exclude": {
+      "**/.svelte-kit": true,
+      "**/dist": true,
+      "**/node_modules": true,
+      "**/target/*": true
+    },
+    "rust-analyzer.check.command": "clippy", // clippyを使ったチェック
+    "rust-analyzer.linkedProjects": [
+        "StratoRapter/src-tauri/Cargo.toml"
+    ],
+    "[rust]": {
+        "editor.defaultFormatter": "rust-lang.rust-analyzer"
+    },
+    "editor.tabSize": 2
+    
+}
